@@ -8,7 +8,7 @@ Built with Python, Streamlit, Google Gemini, SQLite, Pandas and Plotly.
 | | |
 | --- | --- |
 | 🔗 **Live demo** | _link added after deployment_ |
-| 🔑 **Demo login** | username `demo` · password `icicidemo2026` |
+| 🔑 **Demo login** | username `demo` · password `churndemo` |
 | 💻 **Repository** | https://github.com/chetnamaurya/ICICI_Bank_Customer_Churn_Assistant |
 
 > **Unofficial portfolio demo, not affiliated with or endorsed by ICICI Bank Limited.** All customers, accounts,
