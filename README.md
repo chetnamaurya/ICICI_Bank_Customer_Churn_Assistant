@@ -34,8 +34,9 @@ python auth.py add-user demo --name "Demo Analyst"             # create a login 
 ## Login
 
 Every visitor signs in before any data loads or any Gemini call is made (same design as the Coursera Intelligence
-Platform): passwords are stored only as salted PBKDF2 hashes in Streamlit secrets, compared in constant time, and
-5 wrong attempts lock that username for 5 minutes.
+Platform). Users are defined in Streamlit secrets: the public demo login uses a plain `password`, while private
+logins should use a salted PBKDF2 `password_hash` (`python auth.py add-user <name> --print-only`). Passwords are
+compared in constant time, and 5 wrong attempts lock that username for 5 minutes.
 
 ## Go live (Streamlit Community Cloud, free)
 

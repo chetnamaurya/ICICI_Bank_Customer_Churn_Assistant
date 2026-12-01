@@ -4,11 +4,19 @@ auth.py
 Password hashing and user management (same approach as the Coursera Intelligence Platform).
 
 Users live in .streamlit/secrets.toml locally and in the app's Secrets box on Streamlit Cloud.
-Only a salted PBKDF2 hash is stored, never the password itself:
+
+A public demo login can use a plain password (it is shared in the README anyway):
 
     [auth.users.demo]
     display_name = "Demo Analyst"
     role = "viewer"
+    password = "churndemo"
+
+A private login should store only a salted PBKDF2 hash, never the password itself:
+
+    [auth.users.admin]
+    display_name = "Admin"
+    role = "admin"
     password_hash = "pbkdf2_sha256$600000$...$..."
 
 Create or update a user (prompts for the password):
@@ -68,7 +76,12 @@ def authenticate(username, password, users):
     if record is None:
         verify_password(password or "", _DUMMY_HASH)
         return None
-    if not verify_password(password or "", record.get("password_hash", "")):
+    if "password" in record:
+        # Plain password: fine for a PUBLIC demo login that is printed in the README anyway
+        ok = hmac.compare_digest(str(password or "").encode("utf-8"), str(record["password"]).encode("utf-8"))
+    else:
+        ok = verify_password(password or "", record.get("password_hash", ""))
+    if not ok:
         return None
     role = record.get("role", "viewer")
     return {"username": username,
