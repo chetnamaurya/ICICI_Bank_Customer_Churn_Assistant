@@ -38,6 +38,7 @@ Built with Python, Streamlit, Google Gemini, SQLite, Pandas and Plotly.
 13. [Secrets and deployment](#13-secrets-and-deployment)
 14. [Known limitations](#14-known-limitations)
 15. [Future improvements](#15-future-improvements)
+16. [Author](#16-author)
 
 ---
 
@@ -339,3 +340,9 @@ Deploy. Every `git push` to `main` redeploys automatically.
 - Cohort analysis by opening month and A/B tests of retention offers
 - Role-based access (analyst vs manager) and per-user chat history
 - Connect to a warehouse (PostgreSQL / BigQuery) instead of SQLite
+
+## 16. Author
+
+| Name | Contribution |
+| --- | --- |
+| Chetna Maurya | Complete project: synthetic data design, data cleaning, churn analysis and business insights, Streamlit dashboards, Gemini text-to-SQL assistant, authentication, and deployment |
