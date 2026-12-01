@@ -1,0 +1,6 @@
+# Never bake the Gemini key into an image: Spaces pass it in as an environment variable instead
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+deploy_space.py
+run_app.ps1

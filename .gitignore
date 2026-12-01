@@ -1,0 +1,6 @@
+# Secrets: the Gemini API key lives here and must never be pushed to GitHub
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc

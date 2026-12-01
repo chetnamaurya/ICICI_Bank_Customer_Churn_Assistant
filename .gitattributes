@@ -1,0 +1,5 @@
+# Normalise line endings in the repo; the Dockerfile must keep LF so it builds on Linux (Hugging Face Spaces)
+* text=auto
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+*.db binary

@@ -1,0 +1,20 @@
+# Bank theme: warm cream background, navy & brass accents (brand colours live in brand.py)
+[theme]
+base = "light"
+primaryColor = "#163E63"
+backgroundColor = "#FBF7F2"
+secondaryBackgroundColor = "#F3ECE3"
+textColor = "#191919"
+font = "sans-serif"
+
+[client]
+toolbarMode = "minimal"      # hide developer menu items
+
+[server]
+# address and port are NOT set here on purpose:
+#   - run_app.ps1 passes --server.address localhost --server.port 8502 (only this computer can open it locally)
+#   - the Dockerfile passes --server.address 0.0.0.0 --server.port 7860 (Hugging Face Spaces)
+headless = true              # never try to open a browser from the server
+
+[browser]
+gatherUsageStats = false     # don't send usage statistics to Streamlit
